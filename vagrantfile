@@ -1,0 +1,14 @@
+config.vm.define "python" do |python|
+
+  python.vm.network "forwarded_port", guest: 8000, host: 8000
+
+  python.vm.provision "shell", inline: <<-SHELL
+    apt update
+    apt install -y python3
+    mkdir /home/vagrant/web
+    echo "Servidor Python funcionando" > /home/vagrant/web/index.html
+    cd /home/vagrant/web
+    nohup python3 -m http.server 8000 &
+  SHELL
+
+end
